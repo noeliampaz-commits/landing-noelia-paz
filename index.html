@@ -1660,6 +1660,28 @@ section.hero{padding-bottom:40px}
 section#resultados{padding-top:48px;padding-bottom:40px}
 section#faq{padding-top:48px}
 @media (max-width:900px){section.hero{padding-bottom:24px}section#resultados{padding-top:32px;padding-bottom:28px}section#faq{padding-top:32px}}
+
+.ec-thumb{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.ec-thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .45s ease}
+.ec-thumb:hover img,.ec-thumb:focus-visible img{transform:scale(1.07)}
+.ec-play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(193,143,18,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.45);transition:transform .3s ease}
+.ec-thumb:hover .ec-play{transform:scale(1.12)}
+.ec-play svg{width:30px;height:30px;fill:#111;margin-left:4px}
+.ec-watch{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 12px;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f3cf74;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.ec-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.85);padding:16px}
+.ec-modal.open{display:flex;animation:ecFade .25s ease}
+.ec-modal-box{position:relative;width:min(92vw,460px);animation:ecZoom .3s cubic-bezier(.2,.8,.2,1)}
+.ec-modal video{width:100%;max-height:86vh;border-radius:16px;background:#000;display:block;border:1px solid rgba(193,143,18,.5)}
+.ec-close{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#c18f12;color:#111;font-size:22px;font-weight:700;cursor:pointer;line-height:40px}
+@keyframes ecFade{from{opacity:0}to{opacity:1}}
+@keyframes ecZoom{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.pain-section{padding:64px 0 56px}
+.pain-list{list-style:none;margin:32px auto 0;padding:0;max-width:720px;display:grid;gap:14px;text-align:left}
+.pain-list li{display:flex;gap:14px;align-items:flex-start;background:#1b1b1b;border:1px solid #2e2a22;border-radius:14px;padding:16px 18px;font-size:1.05rem;color:#f0eee8;line-height:1.45}
+.pain-list li::before{content:"";flex:0 0 10px;height:10px;margin-top:8px;border-radius:50%;background:#c18f12;box-shadow:0 0 0 4px rgba(193,143,18,.18)}
+.pain-close{max-width:720px;margin:32px auto 0;font-size:1.15rem;color:#f5f5f0;line-height:1.5}
+.pain-close strong{color:#f3cf74}
+@media (max-width:900px){.pain-section{padding:40px 0 36px}.pain-list li{font-size:.98rem}}
 </style>
 </head>
 <body>
@@ -1735,7 +1757,7 @@ section#faq{padding-top:48px}
     <p class="ec-sub reveal">Mujeres profesionales, con agendas exigentes, que se desinflamaron, bajaron grasa y recuperaron su energía ganando masa muscular.</p>
     <div class="ec-grid">
       <article class="ec-card reveal">
-        <video controls playsinline preload="none" poster="testimonios/entrevistas/edith.jpg"><source src="testimonios/entrevistas/edith.mp4" type="video/mp4"></video>
+        <button type="button" class="ec-thumb" data-video="testimonios/entrevistas/edith.mp4" aria-label="Ver testimonio"><img src="testimonios/entrevistas/edith.jpg" alt="" loading="lazy"><span class="ec-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="ec-watch">Ver testimonio</span></button>
         <div class="ec-body">
           <h3 class="ec-name">Edith</h3>
           <p class="ec-role">Empresaria</p><p class="ec-loc">📍 Santiago de Chile, Chile</p>
@@ -1743,7 +1765,7 @@ section#faq{padding-top:48px}
         </div>
       </article>
       <article class="ec-card reveal">
-        <video controls playsinline preload="none" poster="testimonios/entrevistas/estefania.jpg"><source src="testimonios/entrevistas/estefania.mp4" type="video/mp4"></video>
+        <button type="button" class="ec-thumb" data-video="testimonios/entrevistas/estefania.mp4" aria-label="Ver testimonio"><img src="testimonios/entrevistas/estefania.jpg" alt="" loading="lazy"><span class="ec-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="ec-watch">Ver testimonio</span></button>
         <div class="ec-body">
           <h3 class="ec-name">Estefanía</h3>
           <p class="ec-role">Dueña de negocio</p><p class="ec-loc">📍 Rosario, Santa Fe, Argentina</p>
@@ -1751,7 +1773,7 @@ section#faq{padding-top:48px}
         </div>
       </article>
       <article class="ec-card reveal">
-        <video controls playsinline preload="none" poster="testimonios/entrevistas/sabi.jpg"><source src="testimonios/entrevistas/sabi.mp4" type="video/mp4"></video>
+        <button type="button" class="ec-thumb" data-video="testimonios/entrevistas/sabi.mp4" aria-label="Ver testimonio"><img src="testimonios/entrevistas/sabi.jpg" alt="" loading="lazy"><span class="ec-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="ec-watch">Ver testimonio</span></button>
         <div class="ec-body">
           <h3 class="ec-name">Sabi</h3>
           <p class="ec-role">Agente inmobiliaria</p><p class="ec-loc">📍 Buenos Aires, Argentina</p>
@@ -1759,7 +1781,7 @@ section#faq{padding-top:48px}
         </div>
       </article>
       <article class="ec-card reveal">
-        <video controls playsinline preload="none" poster="testimonios/entrevistas/mariela.jpg"><source src="testimonios/entrevistas/mariela.mp4" type="video/mp4"></video>
+        <button type="button" class="ec-thumb" data-video="testimonios/entrevistas/mariela.mp4" aria-label="Ver testimonio"><img src="testimonios/entrevistas/mariela.jpg" alt="" loading="lazy"><span class="ec-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="ec-watch">Ver testimonio</span></button>
         <div class="ec-body">
           <h3 class="ec-name">Mariela</h3>
           <p class="ec-role">Profesional, líder de equipo</p><p class="ec-loc">📍 Buenos Aires, Argentina</p>
@@ -1767,7 +1789,7 @@ section#faq{padding-top:48px}
         </div>
       </article>
       <article class="ec-card reveal">
-        <video controls playsinline preload="none" poster="testimonios/entrevistas/amalia.jpg"><source src="testimonios/entrevistas/amalia.mp4" type="video/mp4"></video>
+        <button type="button" class="ec-thumb" data-video="testimonios/entrevistas/amalia.mp4" aria-label="Ver testimonio"><img src="testimonios/entrevistas/amalia.jpg" alt="" loading="lazy"><span class="ec-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="ec-watch">Ver testimonio</span></button>
         <div class="ec-body">
           <h3 class="ec-name">Amalia</h3>
           <p class="ec-role">Dueña de negocio, trabaja en construcción</p><p class="ec-loc">📍 California, Estados Unidos</p>
@@ -1775,7 +1797,7 @@ section#faq{padding-top:48px}
         </div>
       </article>
       <article class="ec-card reveal">
-        <video controls playsinline preload="none" poster="testimonios/entrevistas/anahi.jpg"><source src="testimonios/entrevistas/anahi.mp4" type="video/mp4"></video>
+        <button type="button" class="ec-thumb" data-video="testimonios/entrevistas/anahi.mp4" aria-label="Ver testimonio"><img src="testimonios/entrevistas/anahi.jpg" alt="" loading="lazy"><span class="ec-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="ec-watch">Ver testimonio</span></button>
         <div class="ec-body">
           <h3 class="ec-name">Anahí</h3>
           <p class="ec-role">Profesional independiente</p><p class="ec-loc">📍 Quito, Ecuador</p>
@@ -1784,6 +1806,27 @@ section#faq{padding-top:48px}
       </article>
     </div>
     <a href="https://wa.me/5491176443550?text=Hola%20Noe%21%20Quisiera%20saber%20m%C3%A1s%20sobre%20el%20M%C3%A9todo%20Paz" target="_blank" rel="noopener" class="btn-primary reveal" style="margin-top: 48px;"><span class="btn-main">Escribime por WhatsApp</span><span class="btn-sub">Te respondo personalmente</span></a>
+  </div>
+</section>
+
+
+<!-- ============ DOLORES ============ -->
+<section class="pain-section" id="te-pasa">
+  <div class="container text-center">
+    <h2 class="section-title reveal">¿Te pasa alguna de <em class="accent-text">estas</em>?</h2>
+    <div class="gold-divider reveal"></div>
+    <ul class="pain-list">
+      <li class="reveal">Te mirás al espejo y no te reconocés.</li>
+      <li class="reveal">Evitás salir en las fotos, y las que salís, las borrás.</li>
+      <li class="reveal">Cada pocos meses necesitás un talle más de pantalón.</li>
+      <li class="reveal">Arrancás el día desinflamada y a la noche parece que estuvieras embarazada.</li>
+      <li class="reveal">Vivís constipada y tu digestión es un desastre.</li>
+      <li class="reveal">Llegás a tu casa sin energía y no te quedan ganas ni de jugar con tus hijos.</li>
+      <li class="reveal">Comés sano, entrenás, y aun así la balanza no se mueve.</li>
+      <li class="reveal">Pensás en cómo vas a llegar a los 60 o 70 y te da miedo.</li>
+    </ul>
+    <p class="pain-close reveal">No es falta de disciplina: en tu trabajo te sobra. <strong>Es que nadie te dio un sistema que se adapte a tu vida.</strong></p>
+    <a href="https://wa.me/5491176443550?text=Hola%20Noe%21%20Quisiera%20saber%20m%C3%A1s%20sobre%20el%20M%C3%A9todo%20Paz" target="_blank" rel="noopener" class="btn-primary reveal" style="margin-top: 36px;"><span class="btn-main">Escribime por WhatsApp</span><span class="btn-sub">Te respondo personalmente</span></a>
   </div>
 </section>
 
@@ -2034,5 +2077,13 @@ section#faq{padding-top:48px}
   })();
 </script>
 
+<div class="ec-modal" id="ecModal" role="dialog" aria-modal="true" aria-label="Testimonio"><div class="ec-modal-box"><button type="button" class="ec-close" aria-label="Cerrar">×</button><video id="ecVideo" controls playsinline></video></div></div>
+<script>
+(function(){var m=document.getElementById('ecModal'),v=document.getElementById('ecVideo');
+function close(){v.pause();v.removeAttribute('src');v.load();m.classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.ec-thumb').forEach(function(b){b.addEventListener('click',function(){v.src=b.getAttribute('data-video');m.classList.add('open');document.body.style.overflow='hidden';var p=v.play();if(p&&p.catch)p.catch(function(){});});});
+m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('ec-close'))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});})();
+</script>
 </body>
 </html>
