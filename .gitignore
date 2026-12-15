@@ -1,6 +1,7 @@
 *.mp4
 !testimonios/*.mp4
 !vsl/*.mp4
+!testimonios/entrevistas/*.mp4
 .DS_Store
 node_modules/
 .env
