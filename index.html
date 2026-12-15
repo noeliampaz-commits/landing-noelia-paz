@@ -1639,6 +1639,21 @@ img, video, iframe { max-width: 100%; height: auto; }
   .wa-float { right: 16px; bottom: 16px; height: 54px; padding: 0 18px 0 14px; gap: 10px; font-size: 0.88rem; }
   .wa-float svg { width: 26px; height: 26px; }
 }
+
+/* ========== ENTREVISTAS (testimonios en video) ========== */
+.ec-kicker{margin:0 0 10px;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.ec-sub{max-width:620px;margin:0 auto;color:#cfcfc8;font-size:1.05rem;line-height:1.6}
+.ec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;text-align:left}
+.ec-card{background:#1b1b1b;border:1px solid #2e2a22;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ec-card video{width:100%;aspect-ratio:3/4;object-fit:contain;background:#000;display:block}
+.ec-body{padding:20px 20px 24px;display:flex;flex-direction:column;gap:10px}
+.ec-name{margin:0;font-family:var(--heading-font);font-size:1.6rem;font-weight:600;color:#f5f5f0}
+.ec-role{margin:0;font-size:.9rem;color:#b9b9b1}
+.ec-loc{margin:-4px 0 0;font-size:.85rem;color:#e0b44a;font-weight:600}
+.ec-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ec-chip{font-size:.8rem;font-weight:600;color:#f3cf74;background:rgba(193,143,18,.14);border:1px solid rgba(193,143,18,.45);border-radius:999px;padding:6px 12px}
+@media (max-width:900px){.ec-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.ec-grid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
@@ -1699,152 +1714,73 @@ img, video, iframe { max-width: 100%; height: auto; }
       </div>
     </div>
 
-    <a href="#agendar-hero" class="btn-primary reveal reveal-delay-4">
-      <span class="btn-main">Agenda tu llamada de diagnóstico</span>
-      <span class="btn-sub">Elegí día y horario</span>
-    </a>
+    <a href="https://wa.me/5491176443550?text=Hola%20Noe%21%20Quisiera%20saber%20m%C3%A1s%20sobre%20el%20M%C3%A9todo%20Paz" target="_blank" rel="noopener" class="btn-primary reveal reveal-delay-4"><span class="btn-main">Escribime por WhatsApp</span><span class="btn-sub">Te respondo personalmente</span></a>
 
-    <!-- Calendario debajo del CTA del VSL (mismo Calendly que el del final) -->
-    <div id="agendar-hero" class="calendly-container hero-calendly reveal">
-      <div class="calendly-inline-widget" data-url="https://calendly.com/d/cxsv-7kb-xbg?hide_gdpr_banner=1&background_color=121212&text_color=f5f5f0&primary_color=c18f12" style="min-width:320px;height:700px;"></div>
-    </div>
-    <script>
-      // Pasa los UTM al data-url de cada calendario antes de que Calendly lo inicialice
-      window.__calendlyUtms = function() {
-        var params = new URLSearchParams(window.location.search);
-        var extra = [];
-        ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k) {
-          var v = params.get(k);
-          if (v) extra.push(k + '=' + encodeURIComponent(v));
-        });
-        if (extra.length === 0) return;
-        document.querySelectorAll('.calendly-inline-widget').forEach(function(widget) {
-          if (widget.getAttribute('data-utm-applied')) return;
-          var base = widget.getAttribute('data-url');
-          var sep = base.indexOf('?') === -1 ? '?' : '&';
-          widget.setAttribute('data-url', base + sep + extra.join('&'));
-          widget.setAttribute('data-utm-applied', '1');
-        });
-      };
-      window.__calendlyUtms();
-    </script>
+
   </div>
 </section>
 
 <!-- ============ TESTIMONIALS ============ -->
 <section class="testimonials" id="resultados">
   <div class="container text-center">
+    <p class="ec-kicker reveal">Historias reales · 90 días</p>
     <h2 class="section-title reveal">Resultados de mis <em class="accent-text">clientas</em></h2>
     <div class="gold-divider reveal"></div>
-
-    <!-- Videos testimoniales -->
-    <div class="video-testimonials-grid">
-      <div class="video-testimonial-card reveal">
-        <div class="vt-name">Marcela:</div>
-        <video controls preload="metadata" playsinline poster="testimonios/posters/Testimonio%20Marcela.jpg">
-          <source src="testimonios/Testimonio%20Marcela.mp4" type="video/mp4">
-        </video>
-        <div class="vt-footer">
-          <div class="vt-time">En solo 90 días</div>
-          <div class="vt-result">Se desinflamó, bajó de peso y recuperó su energía vital</div>
+    <p class="ec-sub reveal">Mujeres profesionales, con agendas exigentes, que se desinflamaron, bajaron grasa y recuperaron su energía.</p>
+    <div class="ec-grid">
+      <article class="ec-card reveal">
+        <video controls playsinline preload="none" poster="testimonios/entrevistas/edith.jpg"><source src="testimonios/entrevistas/edith.mp4" type="video/mp4"></video>
+        <div class="ec-body">
+          <h3 class="ec-name">Edith</h3>
+          <p class="ec-role">Empresaria con agenda exigente</p><p class="ec-loc">📍 Chile</p>
+          <div class="ec-chips"><span class="ec-chip">−5 kg</span><span class="ec-chip">Sin inflamación</span><span class="ec-chip">Recomposición corporal</span></div>
         </div>
-      </div>
-
-      <div class="video-testimonial-card reveal reveal-delay-1">
-        <div class="vt-name">Ale:</div>
-        <video controls preload="metadata" playsinline poster="testimonios/posters/Alejandrian%20testimonio.jpg">
-          <source src="testimonios/Alejandrian%20testimonio.mp4" type="video/mp4">
-        </video>
-        <div class="vt-footer">
-          <div class="vt-time">En solo 90 días</div>
-          <div class="vt-result">Bajó 10 kilos, se desinflamó y tiene muchísima más energía</div>
+      </article>
+      <article class="ec-card reveal">
+        <video controls playsinline preload="none" poster="testimonios/entrevistas/estefania.jpg"><source src="testimonios/entrevistas/estefania.mp4" type="video/mp4"></video>
+        <div class="ec-body">
+          <h3 class="ec-name">Estefanía</h3>
+          <p class="ec-role">Dueña de negocio</p><p class="ec-loc">📍 Rosario, Santa Fe, Argentina</p>
+          <div class="ec-chips"><span class="ec-chip">−7 kg</span><span class="ec-chip">−5 cm de cadera</span><span class="ec-chip">−5 cm de muslo</span><span class="ec-chip">Sin inflamación</span></div>
         </div>
-      </div>
-
-      <div class="video-testimonial-card reveal reveal-delay-2">
-        <div class="vt-name">Andrea:</div>
-        <video controls preload="metadata" playsinline poster="testimonios/posters/Testimonio%20Andrea.jpg">
-          <source src="testimonios/Testimonio%20Andrea.mp4" type="video/mp4">
-        </video>
-        <div class="vt-footer">
-          <div class="vt-time">En solo 90 días</div>
-          <div class="vt-result">Perdió 10 kg, bajó 10 cm de cintura y recuperó energía</div>
+      </article>
+      <article class="ec-card reveal">
+        <video controls playsinline preload="none" poster="testimonios/entrevistas/sabi.jpg"><source src="testimonios/entrevistas/sabi.mp4" type="video/mp4"></video>
+        <div class="ec-body">
+          <h3 class="ec-name">Sabi</h3>
+          <p class="ec-role">Agente inmobiliaria</p><p class="ec-loc">📍 Buenos Aires, Argentina</p>
+          <div class="ec-chips"><span class="ec-chip">−6 kg</span><span class="ec-chip">Se desinflamó por completo</span></div>
         </div>
-      </div>
-
-      <div class="video-testimonial-card reveal reveal-delay-3">
-        <div class="vt-name">Alicia:</div>
-        <video controls preload="metadata" playsinline poster="testimonios/posters/Testimonio%20Alicia.jpg?v=2">
-          <source src="testimonios/Testimonio%20Alicia.mp4" type="video/mp4">
-        </video>
-        <div class="vt-footer">
-          <div class="vt-time">En solo 90 días</div>
-          <div class="vt-result">Bajó 7 kilos, se desinflamó por completo y le volvió la energía</div>
+      </article>
+      <article class="ec-card reveal">
+        <video controls playsinline preload="none" poster="testimonios/entrevistas/mariela.jpg"><source src="testimonios/entrevistas/mariela.mp4" type="video/mp4"></video>
+        <div class="ec-body">
+          <h3 class="ec-name">Mariela</h3>
+          <p class="ec-role">Profesional con agenda exigente</p><p class="ec-loc">📍 Buenos Aires, Argentina</p>
+          <div class="ec-chips"><span class="ec-chip">−8 kg</span><span class="ec-chip">Más energía</span><span class="ec-chip">Volvió a entrar en sus pantalones</span></div>
         </div>
-      </div>
-
-      <div class="video-testimonial-card reveal reveal-delay-4">
-        <div class="vt-name">Sabi:</div>
-        <video controls preload="metadata" playsinline poster="testimonios/posters/Testimonio%20Sabi.jpg">
-          <source src="testimonios/Testimonio%20Sabi.mp4" type="video/mp4">
-        </video>
-        <div class="vt-footer">
-          <div class="vt-time">En solo 90 días</div>
-          <div class="vt-result">Bajó 6 kilos, se desinflamó por completo y le volvió la energía</div>
+      </article>
+      <article class="ec-card reveal">
+        <video controls playsinline preload="none" poster="testimonios/entrevistas/amalia.jpg"><source src="testimonios/entrevistas/amalia.mp4" type="video/mp4"></video>
+        <div class="ec-body">
+          <h3 class="ec-name">Amalia</h3>
+          <p class="ec-role">Dueña de negocio, trabaja en construcción</p><p class="ec-loc">📍 California, Estados Unidos</p>
+          <div class="ec-chips"><span class="ec-chip">−6 kg</span><span class="ec-chip">−4 cm de cintura</span><span class="ec-chip">−3 cm de cadera</span><span class="ec-chip">Sin inflamación</span></div>
         </div>
-      </div>
+      </article>
+      <article class="ec-card reveal">
+        <video controls playsinline preload="none" poster="testimonios/entrevistas/anahi.jpg"><source src="testimonios/entrevistas/anahi.mp4" type="video/mp4"></video>
+        <div class="ec-body">
+          <h3 class="ec-name">Anahí</h3>
+          <p class="ec-role">Profesional independiente</p><p class="ec-loc">📍 Quito, Ecuador</p>
+          <div class="ec-chips"><span class="ec-chip">−6 kg</span><span class="ec-chip">−10 cm de cadera</span><span class="ec-chip">−8 cm de cintura</span><span class="ec-chip">−4 cm de muslo</span></div>
+        </div>
+      </article>
     </div>
-
-    <a href="#agendar" class="btn-primary reveal" style="margin-top: 48px;"><span class="btn-main">Agenda tu llamada de diagnóstico</span><span class="btn-sub">Elegí día y horario</span></a>
+    <a href="https://wa.me/5491176443550?text=Hola%20Noe%21%20Quisiera%20saber%20m%C3%A1s%20sobre%20el%20M%C3%A9todo%20Paz" target="_blank" rel="noopener" class="btn-primary reveal" style="margin-top: 48px;"><span class="btn-main">Escribime por WhatsApp</span><span class="btn-sub">Te respondo personalmente</span></a>
   </div>
 </section>
 
-<!-- ============ MÁS RESULTADOS (FOTOS 90 DÍAS) ============ -->
-<section class="testimonials testimonials-secondary" id="mas-resultados">
-  <div class="container text-center">
-    <h2 class="section-title reveal">Más resultados de mis <em class="accent-text">clientas en 90 días</em></h2>
-    <div class="gold-divider reveal"></div>
-
-    <div class="testimonials-grid">
-
-      <div class="testimonial-card reveal">
-        <span class="quote-mark">&ldquo;</span>
-        <div class="testimonial-img-wrap"><img src="img/sole.jpeg" alt="Sole - antes y después" class="testimonial-img testimonial-img--contain" loading="lazy"></div>
-        <div class="testimonial-highlight">
-          <span class="testimonial-kg">-7</span>
-          <span class="testimonial-kg-label">kilos</span>
-        </div>
-        <div class="testimonial-name">Sole</div>
-        <p class="testimonial-result">Perdió 7 kilos, ganó energía vital y se desinflamó completamente.</p>
-      </div>
-
-      <div class="testimonial-card reveal">
-        <span class="quote-mark">&ldquo;</span>
-        <div class="testimonial-img-wrap"><img src="img/elen.png" alt="Elen - antes y después" class="testimonial-img testimonial-img--contain" loading="lazy"></div>
-        <div class="testimonial-highlight">
-          <span class="testimonial-kg">-7</span>
-          <span class="testimonial-kg-label">kilos</span>
-        </div>
-        <div class="testimonial-name">Elen</div>
-        <p class="testimonial-result">Se desinflamó, bajó 7 kilos y ganó masa muscular.</p>
-      </div>
-
-      <div class="testimonial-card reveal reveal-delay-1">
-        <span class="quote-mark">&ldquo;</span>
-        <div class="testimonial-img-wrap"><img src="img/ale2.png" alt="Ale - antes y después" class="testimonial-img" loading="lazy"></div>
-        <div class="testimonial-highlight">
-          <span class="testimonial-kg">-7</span>
-          <span class="testimonial-kg-label">kilos</span>
-        </div>
-        <div class="testimonial-name">Ale</div>
-        <p class="testimonial-result">Bajó 7 kilos, se desinflamó totalmente, recuperó energía vital.</p>
-      </div>
-
-    </div>
-
-    <a href="#agendar" class="btn-primary reveal" style="margin-top: 48px;"><span class="btn-main">Agenda tu llamada de diagnóstico</span><span class="btn-sub">Elegí día y horario</span></a>
-  </div>
-</section>
 
 <!-- ============ FAQ ============ -->
 <section class="faq-section" id="faq">
@@ -1906,74 +1842,18 @@ img, video, iframe { max-width: 100%; height: auto; }
     </div>
 
     <div class="text-center reveal" style="margin-top: 40px;">
-      <a href="#agendar" class="btn-primary"><span class="btn-main">Agenda tu llamada de diagnóstico</span><span class="btn-sub">Elegí día y horario</span></a>
+      <a href="https://wa.me/5491176443550?text=Hola%20Noe%21%20Quisiera%20saber%20m%C3%A1s%20sobre%20el%20M%C3%A9todo%20Paz" target="_blank" rel="noopener" class="btn-primary"><span class="btn-main">Escribime por WhatsApp</span><span class="btn-sub">Te respondo personalmente</span></a>
     </div>
   </div>
 </section>
 
-<!-- ============ FINAL CTA + CALENDLY ============ -->
+<!-- ============ FINAL CTA ============ -->
 <section class="final-cta-section" id="agendar">
   <div class="glow glow-gold glow-3"></div>
   <div class="container" style="position: relative; z-index: 1;">
-    <!-- Principio del widget integrado de Calendly -->
-    <div id="calendly-container" class="calendly-container reveal">
-      <div class="calendly-inline-widget" id="calendly-widget" data-url="https://calendly.com/d/cxsv-7kb-xbg?hide_gdpr_banner=1&background_color=121212&text_color=f5f5f0&primary_color=c18f12" style="min-width:320px;height:700px;"></div>
-    </div>
-    <script>window.__calendlyUtms && window.__calendlyUtms();</script>
-    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-    <script>
-      // Grow-only iframe height + auto-scroll on form step (aplica a todos los calendarios de la página)
-      (function() {
-        function isCalendlyEvent(e) {
-          return e.data && e.origin && e.origin.indexOf('calendly.com') !== -1 &&
-                 typeof e.data.event === 'string' && e.data.event.indexOf('calendly.') === 0;
-        }
-        function widgetFor(e) {
-          var widgets = document.querySelectorAll('.calendly-inline-widget');
-          for (var i = 0; i < widgets.length; i++) {
-            var f = widgets[i].querySelector('iframe');
-            if (f && f.contentWindow === e.source) return widgets[i];
-          }
-          return widgets[0] || null;
-        }
-        function applyHeight(widget, h) {
-          if (!widget || !h) return;
-          var maxHeight = parseInt(widget.getAttribute('data-max-h') || '0', 10);
-          if (h <= maxHeight) return;
-          widget.setAttribute('data-max-h', String(h));
-          var finalH = h + 40;
-          widget.style.height = finalH + 'px';
-          widget.style.minHeight = finalH + 'px';
-          var iframe = widget.querySelector('iframe');
-          if (iframe) iframe.style.minHeight = finalH + 'px';
-        }
-        window.addEventListener('message', function(e) {
-          if (!isCalendlyEvent(e)) return;
-          var widget = widgetFor(e);
-          if (e.data.event === 'calendly.page_height' && e.data.payload && e.data.payload.height) {
-            applyHeight(widget, parseInt(e.data.payload.height, 10));
-          }
-          if (e.data.event === 'calendly.date_and_time_selected') {
-            var container = widget ? widget.closest('.calendly-container') : null;
-            if (!container) return;
-            var top = container.getBoundingClientRect().top + window.pageYOffset - 12;
-            window.scrollTo({ top: top, behavior: 'smooth' });
-          }
-          if (e.data.event === 'calendly.event_scheduled') {
-            if (typeof gtag === 'function') {
-              gtag('event', 'generate_lead', { event_category: 'calendly', event_label: 'booking_confirmed' });
-            }
-          }
-        });
-      })();
-    </script>
-    <!-- Final del widget integrado de Calendly -->
-
-    <noscript>
-      <div style="text-align:center; margin:40px 0;">
-        <a href="https://calendly.com/d/cxsv-7kb-xbg" target="_blank" rel="noopener" class="btn-primary"><span class="btn-main">Agenda tu llamada de diagnóstico</span><span class="btn-sub">Elegí día y horario</span></a>
-      </div>
-    </noscript>
+    <h2 class="section-title reveal">¿Querés ser la próxima <em class="accent-text">historia</em>?</h2>
+    <p class="section-subtitle reveal">Escribime por WhatsApp y vemos juntas si el Método Paz es para vos.</p>
+    <a href="https://wa.me/5491176443550?text=Hola%20Noe%21%20Quisiera%20saber%20m%C3%A1s%20sobre%20el%20M%C3%A9todo%20Paz" target="_blank" rel="noopener" class="btn-primary reveal"><span class="btn-main">Escribime por WhatsApp</span><span class="btn-sub">Te respondo personalmente</span></a>
   </div>
 </section>
 
